@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Producer Registration</title>
+</head>
+<body>
+    <h1>Producer Registration</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register as Producer</button>
+    </form>
+
+    <p><a href="/admin/">Admin login</a></p>
+</body>
+</html>

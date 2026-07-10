@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+</head>
+<body>
+    <h1>Order Confirmed</h1>
+
+    <p>Your order has been placed successfully.</p>
+
+    <h2>Order Number: {{ order.order_number }}</h2>
+
+    <p>Status: {{ order.get_status_display }}</p>
+    <p>Delivery date: {{ order.delivery_date }}</p>
+    <p>Total amount: £{{ order.total_amount }}</p>
+    <p>Network commission 5%: £{{ order.commission_amount }}</p>
+    <p>Producer total 95%: £{{ order.producer_total }}</p>
+
+    <h2>Producer Responsibilities</h2>
+
+    {% for suborder in order.suborders.all %}
+        <h3>{{ suborder.producer.business_name }}</h3>
+        <p>Status: {{ suborder.get_status_display }}</p>
+        <p>Producer subtotal: £{{ suborder.subtotal }}</p>
+        <p>Commission deducted: £{{ suborder.commission_amount }}</p>
+        <p>Producer payment amount: £{{ suborder.producer_payment_amount }}</p>
+
+        <ul>
+            {% for item in suborder.items.all %}
+                <li>{{ item.quantity }} {{ item.unit }} - {{ item.product_name }} (£{{ item.line_total }})</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+
+    <p><a href="{% url 'marketplace_home' %}">Back to marketplace</a></p>
+</body>
+</html>

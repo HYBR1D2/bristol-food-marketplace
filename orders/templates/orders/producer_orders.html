@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Producer Orders</title>
+</head>
+<body>
+    <h1>Incoming Producer Orders</h1>
+
+    <p><a href="{% url 'producer_dashboard' %}">Back to Producer Dashboard</a></p>
+
+    {% if suborders %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Order Number</th>
+                <th>Customer</th>
+                <th>Delivery Date</th>
+                <th>Status</th>
+                <th>Items</th>
+                <th>Subtotal</th>
+                <th>Producer Payment</th>
+                <th>Action</th>
+            </tr>
+
+            {% for suborder in suborders %}
+                <tr>
+                    <td>{{ suborder.order.order_number }}</td>
+                    <td>{{ suborder.order.customer.full_name }}</td>
+                    <td>{{ suborder.order.delivery_date }}</td>
+                    <td>{{ suborder.get_status_display }}</td>
+                    <td>
+                        <ul>
+                            {% for item in suborder.items.all %}
+                                <li>{{ item.quantity }} {{ item.unit }} - {{ item.product_name }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td>£{{ suborder.subtotal }}</td>
+                    <td>£{{ suborder.producer_payment_amount }}</td>
+                    <td>
+    <a href="{% url 'producer_order_update_status' suborder.id %}">Update Status</a>
+</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No incoming orders yet.</p>
+    {% endif %}
+</body>
+</html>

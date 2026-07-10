@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+    <p>
+        <a href="{% url 'producer_register' %}">Register as Producer</a> |
+        <a href="{% url 'customer_register' %}">Register as Customer</a> |
+        <a href="{% url 'marketplace_home' %}">Marketplace</a>
+    </p>
+</body>
+</html>

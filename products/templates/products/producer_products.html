@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Products</title>
+</head>
+<body>
+    <h1>My Products</h1>
+
+    <p><a href="{% url 'producer_product_add' %}">Add New Product</a></p>
+    <p><a href="{% url 'producer_dashboard' %}">Back to Producer Dashboard</a></p>
+
+    {% if products %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Unit</th>
+                <th>Stock</th>
+                <th>Availability</th>
+                <th>Organic</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>£{{ product.price }}</td>
+                    <td>{{ product.unit }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+                    <td>{{ product.get_availability_status_display }}</td>
+                    <td>{{ product.organic_certified }}</td>
+                    <td><a href="{% url 'producer_product_edit' product.id %}">Edit</a></td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>You have not added any products yet.</p>
+    {% endif %}
+</body>
+</html>

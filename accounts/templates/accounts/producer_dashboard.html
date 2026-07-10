@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Producer Dashboard</title>
+</head>
+<body>
+    <h1>Producer Dashboard</h1>
+
+    <p>You are logged in as a producer.</p>
+
+   <ul>
+    <li><a href="{% url 'producer_products' %}">Manage my products</a></li>
+    <li><a href="/admin/">Admin panel</a></li>
+    <li><a href="{% url 'producer_orders' %}">View incoming orders</a></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+    <h1>Checkout</h1>
+
+    <p><a href="{% url 'cart_detail' %}">Back to cart</a></p>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <h2>Order Summary</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Product</th>
+            <th>Producer</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Line Total</th>
+        </tr>
+
+        {% for item in cart.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.producer.business_name }}</td>
+                <td>{{ item.quantity }} {{ item.product.unit }}</td>
+                <td>£{{ item.product.price }}</td>
+                <td>£{{ item.line_total }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total: £{{ cart.total_price }}</h3>
+    <p>Network commission: 5%</p>
+    <p>Mock payment mode only - no real payment is taken.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p>
+            <strong>Delivery address:</strong><br>
+            {{ request.user.customer_profile.delivery_address }}<br>
+            {{ request.user.customer_profile.postcode }}
+        </p>
+
+        <p>
+            <label>Delivery date, minimum 48 hours from today:</label><br>
+            <input type="date" name="delivery_date" min="{{ minimum_delivery_date }}" required>
+        </p>
+
+        <button type="submit">Confirm Order with Mock Payment</button>
+    </form>
+</body>
+</html>

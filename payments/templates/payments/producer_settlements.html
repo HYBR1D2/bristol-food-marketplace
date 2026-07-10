@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Producer Settlements</title>
+</head>
+<body>
+    <h1>Producer Settlements</h1>
+
+    <p><a href="{% url 'marketplace_home' %}">Back to marketplace</a></p>
+
+    <form method="post" action="{% url 'generate_my_settlement' %}">
+        {% csrf_token %}
+        <button type="submit">Generate settlement for delivered orders</button>
+    </form>
+
+    {% if settlements %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Reference</th>
+                <th>Week Start</th>
+                <th>Week End</th>
+                <th>Total Orders</th>
+                <th>Commission</th>
+                <th>Producer Payment</th>
+                <th>Status</th>
+            </tr>
+
+            {% for settlement in settlements %}
+                <tr>
+                    <td>{{ settlement.reference }}</td>
+                    <td>{{ settlement.week_start }}</td>
+                    <td>{{ settlement.week_end }}</td>
+                    <td>£{{ settlement.total_orders_value }}</td>
+                    <td>£{{ settlement.commission_deducted }}</td>
+                    <td>£{{ settlement.producer_payment_amount }}</td>
+                    <td>{{ settlement.get_status_display }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No settlements generated yet.</p>
+    {% endif %}
+</body>
+</html>

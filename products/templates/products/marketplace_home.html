@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bristol Regional Food Network Marketplace</title>
+</head>
+<body>
+    <h1>Bristol Regional Food Network Marketplace</h1>
+
+    <p>
+        <a href="{% url 'customer_register' %}">Register as Customer</a> |
+        <a href="{% url 'producer_register' %}">Register as Producer</a> |
+        <a href="/admin/">Admin</a>
+    </p>
+
+    <p>
+        {% if user.is_authenticated %}
+            Logged in as {{ user.email }} |
+
+            {% if user.is_producer %}
+                <a href="{% url 'producer_dashboard' %}">Producer Dashboard</a> |
+                <a href="{% url 'producer_products' %}">Manage Products</a> |
+                <a href="{% url 'producer_orders' %}">View Incoming Orders</a> |
+                <a href="{% url 'producer_settlements' %}">Settlements</a> |
+            {% elif user.is_customer %}
+                <a href="{% url 'cart_detail' %}">View Cart</a> |
+                <a href="{% url 'customer_orders' %}">My Orders</a> |
+            {% elif user.is_staff %}
+                <a href="/admin/">Admin Panel</a> |
+            {% endif %}
+
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </p>
+
+    <h2>Search Products</h2>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Search products, descriptions or producers" value="{{ search_query }}">
+
+        <select name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>
+            <input type="checkbox" name="organic" value="1" {% if organic == "1" %}checked{% endif %}>
+            Certified organic only
+        </label>
+
+        <button type="submit">Search / Filter</button>
+    </form>
+
+    <h2>Available Products</h2>
+
+    {% if products %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Producer</th>
+                <th>Price</th>
+                <th>Unit</th>
+                <th>Availability</th>
+                <th>Organic</th>
+                <th>Allergens</th>
+                <th>Food Miles</th>
+                <th>Add to Cart</th>
+            </tr>
+
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.producer.business_name }}</td>
+                    <td>£{{ product.price }}</td>
+                    <td>{{ product.unit }}</td>
+                    <td>{{ product.get_availability_status_display }}</td>
+                    <td>{% if product.organic_certified %}Yes{% else %}No{% endif %}</td>
+                    <td>
+                        {% for allergen in product.allergens.all %}
+                            {{ allergen.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            No common allergens
+                        {% endfor %}
+                        <td>{{ product.food_miles_from_bristol_centre }} miles</td>
+                    </td>
+                    
+                    <td>
+                        {% if user.is_authenticated and user.is_customer %}
+                            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="1" step="0.01" min="0.01">
+                                <button type="submit">Add to Cart</button>
+                            </form>
+                        {% elif user.is_authenticated and user.is_producer %}
+                            Producer account
+                        {% else %}
+                            <a href="{% url 'login' %}">Login to buy</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+</body>
+</html>
